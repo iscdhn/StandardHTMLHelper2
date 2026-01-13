@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@{
+    List<string> courses = new List<string>();
+    courses.Add("DCA");
+    courses.Add("ADCA");
+    courses.Add("PGDCA");
+    courses.Add("BDCA");
+    courses.Add("MCA");
+    courses.Add("EWD");
+
+}
+<h1 class="display-4 mb-3 p-3 bg-primary">Registration Form</h1>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12 col-lg-12 p-5 bg-info">
+            @using(Html.BeginForm("Register","Student"))
+            {
+                <div class="mt-2">
+                    @Html.Label("lblName","Enter Name",new{@class="form-label"})
+                </div>
+                <div class="mt-2">
+                    @Html.TextBox("txtName","",new{@class="form-control"})
+                </div>
+                <div class="mt-2">
+                    @Html.Label("lblFName", "Enter Father's Name", new { @class = "form-label" })
+                </div>
+                <div class="mt-2">
+                    @Html.TextBox("txtFName", "", new { @class = "form-control" })
+                </div>
+                <div class="mt-2">
+                    @Html.Label("lblPass", "Enter Password", new { @class = "form-label" })
+                </div>
+                <div class="mt-2">
+                    @Html.Password("txtPass", "", new { @class = "form-control" })
+                </div>
+                <div class="mt-2">
+                    @Html.Label("lblRPass", "Enter Password", new { @class = "form-label" })
+                </div>
+                <div class="mt-2">
+                    @Html.Password("txtRPass", "", new { @class = "form-control" })
+                </div>
+                <div class="mt-2">
+                    @Html.Label("lblGen", "Gender", new { @class = "form-label" })
+                </div>
+                <div class="mt-2">
+                    @Html.RadioButton("rbGen", "Male", true, new { @class = "form-check-input" }) Male
+                    @Html.RadioButton("rbGen", "Female", false, new { @class = "form-check-input" }) Female
+                    @Html.RadioButton("rbGen", "Other", false, new { @class = "form-check-input" }) Other
+                </div>
+                <div class="mt-2">
+                    @Html.Label("lblCourse", "Course", new { @class = "form-label" })
+                </div>
+                <div class="mt-2">
+                    @Html.DropDownList("cbCourse",new SelectList(courses),"---Select Course---",new{@class="form-select"})
+                </div>
+                <div class="mt-2">
+                    @Html.Label("lblHobbies", "Hobbies", new { @class = "form-label" })
+                </div>
+                <div class="mt-2">
+                    @Html.CheckBox("ckCrick",false,new{@class="form-check-input"}) Cricket
+                    @Html.CheckBox("ckMusic", false, new { @class = "form-check-input" }) Music
+                    @Html.CheckBox("ckCGame", false, new { @class = "form-check-input" }) Computer Games
+                    @Html.CheckBox("ckDance", false, new { @class = "form-check-input" }) Dance
+                </div>
+                <div class="mt-2">
+                    @Html.Label("lblAddress", "Enter Address", new { @class = "form-label" })
+                </div>
+                <div class="mt-2">
+                    @Html.TextArea("txtAddress",new{@class="form-control"})
+                </div>
+                <div class="mt-2">
+                    <input type="submit" class="btn btn-primary" value="Submit"/>
+                    <input type="reset" class="btn btn-danger" value="Clear" />
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
